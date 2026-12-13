@@ -1,0 +1,140 @@
+@import "@fontsource/jersey-10/latin-400.css";
+@import "@fontsource/dm-sans/latin-400.css";
+@import "@fontsource/dm-sans/latin-600.css";
+
+.glint,.meteor,.bulb {position:absolute;pointer-events:none}
+.glint {width:.85%;height:2px;background:#fff9dc;animation:glimmer 2.4s steps(6) infinite}
+.bulb {left:78%;top:43%;width:17%;height:24%;background:radial-gradient(#ffac444a,transparent 68%);animation:glow 4s infinite alternate}
+.meteor {left:70%;top:10%;width:10%;height:2px;background:linear-gradient(90deg,white,transparent);rotate:-24deg;opacity:0}
+[data-night=true] .meteor {animation:shoot 10s 1s infinite}
+@keyframes shoot {0%,9%,100%{opacity:0} 2%{opacity:1} 9%{transform:translateX(-180%)}}
+@keyframes glimmer {0%,65%,100%{opacity:0;transform:scaleX(.2)} 30%{opacity:.95;transform:scaleX(1.6)}}
+@keyframes glow {to{opacity:.25}}
+@keyframes arrive {from{opacity:0;transform:translateY(10px)}}
+.studio {
+  height:100dvh;
+  overflow:auto hidden;
+  background:#190e22;
+  scrollbar-width:thin;
+  scrollbar-color:#885329 #211020;
+}
+.room {
+  position:relative;
+  height:100%;
+  width:max(100%, 123dvh);
+  isolation:isolate;
+}
+.scenery, .night {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.night {
+  clip-path:polygon(38% 0,100% 0,100% 100%,33% 100%,33% 82%,35% 82%,35% 58%,38% 58%);
+  opacity:0;
+  transition:opacity .9s;
+}
+[data-night=true] .night {opacity:1}
+.studio nav > * {
+  position:absolute;
+  padding:0;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.studio nav > *::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:48%;
+  background:radial-gradient(ellipse,#ffdd9255,transparent 72%);
+  opacity:0;
+  transition:opacity .2s;
+}
+.studio nav > *::after {
+  content:"";
+  position:absolute;
+  left:75%;
+  top:22%;
+  width:14px;
+  height:16px;
+  clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);
+  background:#fff7ca;
+  opacity:0;
+  animation:twinkle 8s var(--delay) infinite;
+}
+.studio .badge::after {top:60%}
+.studio .cabinet::after {left:56%;top:25%}
+.studio nav span {
+  position:absolute;
+  top:0;
+  left:50%;
+  translate:-50% -100%;
+  white-space:nowrap;
+  color:#fff2d2;
+  padding:7px 13px;
+  border:1px solid #ffc97b99;
+  background:#1b1021ee;
+  border-radius:6px;
+  font:600 15px "DM Sans",sans-serif;
+  opacity:0;
+  transition:opacity .16s,transform .16s;
+  pointer-events:none;
+}
+.studio .cabinet span {top:auto;bottom:-8px;translate:-50% 100%}
+.studio nav > :is(:hover,:focus-visible,:active) {z-index:3}
+.studio nav > :is(:hover,:focus-visible,:active)::before,
+.studio nav > :is(:hover,:focus-visible,:active) span {opacity:1}
+.studio nav > :is(:hover,:focus-visible,:active) span {transform:translateY(-5px)}
+.studio nav > :focus-visible {outline:2px dashed #ffdf92;outline-offset:2px}
+.cabinet {perspective:80vw}
+.cabinet img {
+  display:block;
+  width:100%;
+  height:100%;
+  transform-origin:bottom;
+  transition:filter .25s,transform .65s cubic-bezier(.25,.75,.3,1);
+}
+.cabinet:is(:hover,:focus-visible) img {filter:brightness(1.22)}
+.cabinet img.open {transform:rotateX(-94deg);filter:brightness(.55)}
+.studio .cabinet:has(.open) :is(span), .studio .cabinet:has(.open)::after {display:none}
+@keyframes twinkle {
+  0%,14%,100% {opacity:0;transform:scale(.15)}
+  6% {opacity:1;transform:scale(1.2)}
+}
+@media (max-aspect-ratio: 3/4) {
+  .room {width:265vw}
+  .cabinet {perspective:180vw}
+}
+@media (min-aspect-ratio: 2/1) {
+  .room {height:125%;top:-2%}
+  .studio {overflow:auto}
+}
+.studio[data-paused=true] *, .studio[data-paused=true] *::after {animation:none}
+.studio[data-paused=true] .glint {display:none}
+@media (prefers-reduced-motion:reduce) {
+  .studio .glint {display:none}
+  .studio *, .studio *::after, .detail-card {animation:none!important;transition:none!important}
+}
+.night.lit-cabinet {width:38.02%;clip-path:none;filter:brightness(.74) hue-rotate(-16deg)}
+[data-night=true] .cabinet img {filter:brightness(.74) hue-rotate(-16deg)}
+[data-night=true] .cabinet:is(:hover,:focus-visible) img {filter:brightness(.94) hue-rotate(-16deg)}
+
+.badge .name-badge {
+  position:absolute;
+  top:52.5%;
+  left:9%;
+  width:81%;
+  height:46%;
+  transform-origin:top center;
+  transition:transform .25s,filter .25s;
+}
+.studio[data-night=true] .name-badge {filter:brightness(.83) sepia(.18)}
+.badge:is(:hover,:focus-visible) .name-badge {
+  transform:scale(1.48) rotate(-3deg);
+  filter:drop-shadow(0 6px 6px #10051999);
+}
+.studio .badge::after {left:82%;top:55%}

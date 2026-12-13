@@ -1,3 +1,4 @@
+import NameBadge from "./NameBadge";
 import { useState } from "react";
 import { getRoutePath, getSectionPath } from "../utils/routing.js";
 
@@ -223,7 +224,7 @@ function ContactActions({ contactLinks }) {
       >
         <ContactIcon type="email" />
         <span className="contact-action__text">
-          <span>Email</span>
+          <span>Email · Copy</span>
           <strong>{contactLinks.email}</strong>
         </span>
       </button>
@@ -274,7 +275,7 @@ function ContactActions({ contactLinks }) {
       >
         <ContactIcon type="discord" />
         <span className="contact-action__text">
-          <span>Discord</span>
+          <span>Discord · Copy</span>
           <strong>{contactLinks.discord}</strong>
         </span>
       </button>
@@ -388,9 +389,11 @@ function OffClockList({ entries }) {
   return (
     <div className="off-clock-grid">
       <a className="blog-link" href={getRoutePath(["media"])}>Browse my watch journal →</a>
-      <article className="off-clock-card">
+      {Object.entries({ puzzles: "Puzzles", sports: "Sports", entertainment: "Film, music & games" }).map(([category, title]) => (
+      <article className="off-clock-card" key={category}>
+        <h2>{title}</h2>
         <div className="hobby-labels">
-          {entries.map((item) => {
+          {entries.filter(item => item.category === category).map((item) => {
             const className = `hobby-label ${getHobbyCategoryClass(item.category)} ${
               item.href ? "off-clock-link" : ""
             }`;
@@ -413,6 +416,7 @@ function OffClockList({ entries }) {
           })}
         </div>
       </article>
+      ))}
     </div>
   );
 }
@@ -468,6 +472,7 @@ function LifeList({ entries, favoritePhotos, onEntryClick }) {
 
             return (
               <article className="life-card" key={entry.title}>
+                {entry.photos && <img className="trip-preview" src={entry.photos[0].src} alt={entry.photos[0].alt} />}
                 <div className="life-card__header">
                   <p>{entry.date}</p>
                   <h2>{entry.title}</h2>
@@ -552,6 +557,15 @@ function ProjectBlogEntry({ entry }) {
   return (
     <article className={`project-card project-card--article ${entry.accent}`}>
       <h2>{entry.name}</h2>
+            {entry.slug === "robocuber" && <div className="cube-preview" aria-hidden="true">
+                <div className="puzzle-cube">
+                  {["front","right","top","left","bottom","back"].map(face => (
+                    <div key={face} className={face}>
+                      {Array.from({length:9}, (_,i) => <i key={i} />)}
+                    </div>
+                  ))}
+                </div>
+              </div>}
 
       <div className="life-article-copy">
         {entry.content.map((paragraph) => (
@@ -612,11 +626,20 @@ function ProjectsList({ entries, onBlogClick }) {
         const blogHref = entry.content
           ? getRoutePath([getSectionPath("projects"), "blog", entry.slug])
           : null;
-        const shouldShowPreviewImage = entry.image && !entry.content;
+        const shouldShowPreviewImage = entry.image;
 
         return (
           <article className={`project-card ${entry.accent}`} key={entry.name}>
             <h2>{entry.name}</h2>
+            {entry.slug === "robocuber" && <div className="cube-preview" aria-hidden="true">
+                <div className="puzzle-cube">
+                  {["front","right","top","left","bottom","back"].map(face => (
+                    <div key={face} className={face}>
+                      {Array.from({length:9}, (_,i) => <i key={i} />)}
+                    </div>
+                  ))}
+                </div>
+              </div>}
 
             {shouldShowPreviewImage ? (
               <img
@@ -675,6 +698,7 @@ function GenericSectionContent({ section }) {
 }
 
 function DetailPage({
+  themeControl,
   section,
   experienceEntries,
   educationTabs,
@@ -691,16 +715,21 @@ function DetailPage({
   onProjectBlogClick,
 }) {
   return (
-    <section className="detail-page" aria-labelledby="page-title">
-      <button className="back-link" type="button" onClick={onBack}>
-        {backLabel}
-      </button>
-
+    <section className="detail-page" data-section={section.id} aria-labelledby="page-title">
+      <header className="scene-cover">
+        {section.id === "experience" && <div className="office-art"><NameBadge /></div>}
+        <div className="cover-controls">
+          <button className="back-link" type="button" onClick={onBack}>← {backLabel}</button>
+          {themeControl}
+        </div>
+        <div>
+          <p className="eyebrow">Saksham Dhuria</p>
+          <h1 id="page-title">{section.eyebrow}</h1>
+        </div>
+      </header>
       <article className="detail-card">
-        <p className="eyebrow">{section.eyebrow}</p>
-        <h1 id="page-title">{section.title}</h1>
-        {section.body ? <p className="detail-copy">{section.body}</p> : null}
-
+        {section.id === "education" && <h2>University of Wisconsin–Madison</h2>}
+        {section.body && <p className="detail-copy">{section.body}</p>}
         {section.id === "experience" ? (
           <ExperienceList entries={experienceEntries} />
         ) : section.id === "contact" ? (

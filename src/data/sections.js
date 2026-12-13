@@ -43,7 +43,7 @@ export const sections = [
     eyebrow: "Contact",
     title: "Leave a note",
     body:
-      "Add email, LinkedIn, GitHub, and any other links you want here.",
+      "Send me an email or find me online.",
     items: ["Email", "LinkedIn", "GitHub"],
     cta: "Say hello",
   },
