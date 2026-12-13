@@ -75,7 +75,7 @@ export default function DeskScene({ theme, toggleTheme, onSelect }) {
             const section = sections.find(item => item.id === id);
             const Element = section ? "a" : "button";
             const label = section?.eyebrow ?? (id === "theme"
-              ? dark ? "Switch to sunset" : "Switch to night"
+              ? dark ? "Switch to sunrise" : "Switch to night"
               : paused ? "Play animations" : "Pause animations");
             return (
               <Element key={name} className={name}
