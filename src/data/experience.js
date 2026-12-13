@@ -1,12 +1,5 @@
 export const experienceEntries = [
   {
-    company: "Citadel Securities",
-    role: "Quantitative Developer Intern",
-    date: "Jun 2027 - Aug 2027",
-    location: "New York City, NY",
-    details: "Joining summer 2027.",
-  },
-  {
     company: "OpenAI",
     role: "Member of Technical Staff Intern",
     date: "Sept 2026 - Present",
