@@ -35,6 +35,29 @@ function Reflections() {
   ));
 }
 
+function DeskMotion() {
+  return (
+    <div className="desk-motion" aria-hidden="true">
+      <svg className="steam" viewBox="0 0 86 158" preserveAspectRatio="none">
+        <path pathLength="100" d="M48 157 C53 135 16 130 45 105 S19 70 44 48 S40 22 27 5" />
+        <path pathLength="100" d="M38 157 C39 140 6 123 31 105 S1 77 21 57 S31 27 13 12" />
+      </svg>
+      <div className="editor-line"><i /></div>
+      <div className="bridge-lane">
+        <i /><i /><i />
+      </div>
+      {Array.from({ length: 12 }, (_, index) => (
+        <i className="sun-dust" key={index} style={{
+          left: (3 + (index * 17) % 31) + "%",
+          top: (30 + (index * 23) % 55) + "%",
+          animationDuration: (10 + index % 6) + "s",
+          animationDelay: -index * 3.7 + "s",
+        }} />
+      ))}
+    </div>
+  );
+}
+
 export default function DeskScene({ theme, toggleTheme, onSelect }) {
   const [paused, setPaused] = useState(() => localStorage.getItem("desk-paused") === "true");
   const [opening, setOpening] = useState(false);
@@ -68,6 +91,7 @@ export default function DeskScene({ theme, toggleTheme, onSelect }) {
         <img className="night lit-cabinet" src={litCabinet} alt="" />
         <img className="night" src={night} alt="" />
         <Reflections />
+        <DeskMotion />
         {dark && <i className="bulb" />}
         <i className="meteor" />
         <nav aria-label="Explore the desk">
@@ -87,6 +111,7 @@ export default function DeskScene({ theme, toggleTheme, onSelect }) {
                   width: width / 1586 * 100 + "%", height: height / 992 * 100 + "%",
                   "--delay": index * 1.1 + "s",
                 }}>
+                {name === "camera" && <i className="lens" aria-hidden="true" />}
                 {name === "badge" && <NameBadge />}
                 {name === "cabinet" && <img className={opening ? "open" : ""} src={door} alt="" />}
                 <span>{label}</span>
