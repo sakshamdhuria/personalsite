@@ -1,0 +1,99 @@
+.journal {
+  font-family:"DM Sans",sans-serif;
+  --highlight:#ffb27e;
+  --subtle:#b8b4c4;
+  --line:#ffffff29;
+  --base:#151324;
+}
+[data-theme=light] .journal {
+  --highlight:#a74024;
+  --subtle:#6e6055;
+  --line:#602c162a;
+  --base:#fff5e4;
+}
+.journal .media-nav a {color:var(--highlight);text-decoration:none}
+.journal-heading {display:flex;align-items:end;justify-content:space-between;padding:52px 0 44px;gap:32px;flex-wrap:wrap}
+.journal-heading p {margin:0 0 18px;color:var(--subtle);font:12px monospace;letter-spacing:.12em;text-transform:uppercase}
+.journal-heading h1 {font:400 clamp(50px,7vw,100px)/.98 Georgia,serif;max-width:none;letter-spacing:-.065em;color:inherit}
+.journal-heading em {color:var(--highlight)}
+.log-history {display:flex;gap:3px;align-items:end}
+.log-history button {
+  position:relative;
+  display:grid;
+  justify-items:center;
+  align-content:end;
+  padding:0;
+  width:clamp(18px,2vw,28px);
+  height:84px;
+  border:0;
+  background:none;
+  cursor:pointer;
+  font:12px monospace;
+  color:var(--subtle);
+}
+.log-history i {width:85%;background:color-mix(in srgb,var(--highlight) 50%,transparent);margin-bottom:9px;border-radius:3px 3px 0 0}
+.log-history button:is(:hover,:focus-visible,[aria-pressed=true]) i {background:var(--highlight)}
+.log-history button span {
+  display:none;position:absolute;bottom:100%;white-space:nowrap;
+  background:var(--highlight);color:var(--base);padding:7px 10px;border-radius:4px;
+}
+.log-history button:nth-child(-n+5) span {left:0}
+.log-history button:nth-child(n+6) span {right:0}
+.log-history button:is(:hover,:focus-visible) span {display:block}
+.journal .media-filters {display:flex;gap:clamp(14px,3vw,38px);border-bottom:1px solid var(--line);margin:0 0 18px}
+.journal .media-filters button {
+  border:0;border-radius:0;border-bottom:3px solid transparent;
+  background:none;color:var(--subtle);padding:14px 0;font-size:16px;
+}
+.journal .media-filters button span {margin-left:7px;font-size:12px}
+.journal .media-filters button:is(.is-selected,:hover) {color:var(--highlight);background:none;border-color:currentColor}
+.journal .media-tools :is(input,select,summary) {font-size:14px}
+.journal-summary {display:flex;justify-content:space-between;color:var(--subtle);font-size:14px;margin:14px 0 24px}
+.journal-summary p {margin:0}
+.journal-summary button {border:none;background:none;cursor:pointer;color:var(--highlight)}
+.log-group {margin:0 0 48px}
+.log-group h2 {
+  font:italic 30px Georgia,serif;letter-spacing:-.03em;color:inherit;
+  border-bottom:1px solid currentColor;padding:0 0 12px;
+}
+.log-group small {color:var(--subtle);font:13px monospace;vertical-align:super}
+.log-entry {
+  display:grid;
+  grid-template-columns:115px 1.55fr 115px 1fr;
+  gap:20px;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  padding:20px 0;
+  --dot:#dc7551;
+}
+.log-entry[data-category=Anime] {--dot:#699e72}
+.log-entry[data-category="TV Shows"] {--dot:#6b92cf}
+.log-entry[data-category=Dramas] {--dot:#b875a9}
+.log-entry h3 {margin:0;font:400 23px/1.24 Georgia,serif;letter-spacing:-.025em}
+.log-entry time,.log-genres {font-size:14px;color:var(--subtle)}
+.log-entry .format {display:flex;gap:8px;align-items:center;font-size:14px}
+.format::before {content:"";width:9px;height:9px;background:var(--dot);border-radius:50%;flex:none}
+@media(max-width:840px){
+  .log-entry {grid-template-columns:1fr auto;gap:8px 12px}
+  .log-entry h3 {grid-row:1;grid-column:1/-1}
+  .log-entry time {grid-row:2;grid-column:2}
+  .log-genres {grid-column:1/-1}
+  .journal-heading {padding:36px 0 20px;gap:20px}
+  .log-history {width:100%;justify-content:space-between}
+  .log-history button {width:8%}
+  .journal .media-filters {gap:0 16px}
+  .journal .media-filters button {font-size:14px;padding:12px 0}
+  .journal .media-filters button span {display:block;margin:5px 0 0}
+  .journal .media-tools {flex-wrap:wrap}
+  .journal .media-search {flex-basis:100%}
+}
+@media(max-width:420px){
+  .journal .media-filters {justify-content:space-between;gap:3px}
+  .journal .media-tools {display:grid;grid-template-columns:1fr 1fr}
+  .journal .media-tools label {min-width:0}
+  .journal .media-tools select {width:100%}
+  .journal .media-tools :is(.media-search,label:last-child) {grid-column:1/-1}
+}
+.log-history {position:relative;padding-top:10px}
+.log-history small {position:absolute;left:0;top:0;color:var(--subtle);font-size:12px}
+.log-history button span {z-index:1}

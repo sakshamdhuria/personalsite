@@ -27,7 +27,7 @@ export const experienceEntries = [
     ],
     patent: {
       title: "An AI Factory for Automating Functional Compiler Bug Detection",
-      status: "Approved by NVIDIA’s internal patent review committee; U.S. patent filing in progress with counsel.",
+      status: "Filed with the U.S. Patent and Trademark Office. Awaiting review.",
     },
   },
   {
