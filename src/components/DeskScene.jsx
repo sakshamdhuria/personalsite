@@ -1,3 +1,5 @@
+import coast from "../assets/life/norcal-2025/coast.webp";
+import redwoods from "../assets/life/norcal-2025/redwoods.webp";
 import NameBadge from "./NameBadge";
 import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
@@ -90,6 +92,9 @@ export default function DeskScene({ theme, toggleTheme, onSelect }) {
         <img className="scenery" src={room} alt="" fetchPriority="high" />
         <img className="night lit-cabinet" src={litCabinet} alt="" />
         <img className="night" src={night} alt="" />
+        <svg className="engraving" aria-hidden="true" viewBox="0 0 86 44">
+          <path d="M36 7 Q24 0 10 9 Q-3 19 23 21 Q43 24 25 35 Q14 42 4 35 M48 6 L46 38 M44 7 Q80 0 80 20 Q80 37 43 38" />
+        </svg>
         <Reflections />
         <DeskMotion />
         {dark && <i className="bulb" />}
@@ -114,6 +119,10 @@ export default function DeskScene({ theme, toggleTheme, onSelect }) {
                 {name === "camera" && <i className="lens" aria-hidden="true" />}
                 {name === "badge" && <NameBadge />}
                 {name === "cabinet" && <img className={opening ? "open" : ""} src={door} alt="" />}
+                {name === "photos" && <>
+                  <img src={coast} alt="" />
+                  <img src={redwoods} alt="" />
+                </>}
                 <span>{label}</span>
               </Element>
             );

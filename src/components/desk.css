@@ -287,3 +287,26 @@
 @media (prefers-reduced-motion:reduce) {
   .desk-motion {display:none}
 }
+.studio nav .photos img {
+  position:absolute;width:44%;height:73%;top:11%;left:4%;
+  object-fit:cover;border:3px solid #f8dfbb;border-bottom-width:12px;
+  rotate:-4deg;box-shadow:0 3px 6px #16071999;transition:scale .25s;
+}
+.studio nav .photos img+img {left:53%;top:16%;rotate:4deg}
+.studio nav .photos:is(:hover,:focus-visible) img {scale:1.1}
+.studio[data-night=true] nav .photos img {filter:brightness(.8) sepia(.24)}
+
+.engraving {
+  position:absolute;
+  left:30%;
+  top:92.5%;
+  width:4.6%;
+  height:3.6%;
+  transform:skewX(-18deg) rotate(-4deg);
+  fill:none;
+  stroke:#421906;
+  stroke-width:4;
+  filter:drop-shadow(0 1px 0 #ffc081a8);
+  opacity:.82;
+  pointer-events:none;
+}
