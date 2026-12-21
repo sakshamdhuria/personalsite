@@ -841,5 +841,35 @@
       "Romance",
       "Comedy"
     ]
-  }
+  },
+  {
+    "id": "media-81",
+    "date": "2026-11-27",
+    "category": "Movies",
+    "title": "Before We Go",
+    "genres": [
+      "Romance",
+      "Comedy"
+    ]
+	},
+  {
+    "id": "media-82",
+    "date": "2026-11-29",
+    "category": "Movies",
+    "title": "Saiyaara",
+    "genres": [
+      "Romance",
+      "Drama"
+    ]
+	},
+  {
+    "id": "media-83",
+    "date": "2026-12-10",
+    "category": "Movies",
+    "title": "In a Holidaze",
+    "genres": [
+      "Romance",
+      "Comedy"
+    ]
+	}
 ]
