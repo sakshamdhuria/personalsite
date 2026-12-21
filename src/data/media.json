@@ -871,5 +871,27 @@
       "Romance",
       "Comedy"
     ]
+	},
+  {
+    "id": "media-84",
+    "date": "2026-12-10",
+    "category": "Movies",
+    "title": "Drishyam: The Conclusion",
+    "genres": [
+      "Crime",
+      "Thriller",
+			"Mystery",
+			"Drama"
+    ]
+	},
+  {
+    "id": "media-85",
+    "date": "2026-11-25",
+    "category": "Movies",
+    "title": "The Odyssey",
+    "genres": [
+      "Action",
+      "Fantasy"
+    ]
 	}
 ]
