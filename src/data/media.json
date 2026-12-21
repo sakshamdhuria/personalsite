@@ -893,5 +893,15 @@
       "Action",
       "Fantasy"
     ]
+	},
+  {
+    "id": "media-86",
+    "date": "2026-12-13",
+    "category": "Movies",
+    "title": "Admission",
+    "genres": [
+      "Romance",
+      "Comedy"
+    ]
 	}
 ]
